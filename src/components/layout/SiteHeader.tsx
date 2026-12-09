@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV_ITEMS, SITE_PROFILE } from '../../data/portfolioData'
+import { SparkIcon } from '../ui/SocialIcons'
 
 export function SiteHeader() {
   const { pathname } = useLocation()
@@ -27,19 +28,20 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-stone-200 bg-stone-50/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-4 sm:px-8">
+    <header className="sticky top-0 z-40 border-b border-gesso-border bg-gesso/95 backdrop-blur-sm">
+      <div className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-12">
         <Link
           to="/"
           onClick={() => setMenuOpenPath(null)}
-          className="text-base font-semibold tracking-tight text-stone-900 hover:text-teal-700"
+          className="font-display inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-lg font-bold tracking-tight text-petrol transition-colors hover:text-petrol-deep"
         >
-          {SITE_PROFILE.name}
+          <SparkIcon className="h-4 w-4 text-ember" />
+          <span>{SITE_PROFILE.name}</span>
         </Link>
 
         {/* Desktop navigation */}
         <nav aria-label="Main navigation" className="hidden md:block">
-          <ul className="flex items-center gap-7">
+          <ul className="flex items-center gap-6 whitespace-nowrap lg:gap-8">
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <NavLink
@@ -61,7 +63,7 @@ export function SiteHeader() {
         {/* Mobile menu toggle */}
         <button
           type="button"
-          className="inline-flex items-center justify-center rounded-md border border-stone-300 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-100 md:hidden"
+          className="inline-flex min-h-10 items-center justify-center rounded-md border border-gesso-border-strong bg-gesso-surface px-3.5 py-1.5 text-sm font-medium text-petrol hover:border-ember md:hidden"
           aria-expanded={isMobileMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -76,7 +78,7 @@ export function SiteHeader() {
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-stone-200 bg-white px-5 py-3 md:hidden sm:px-8"
+          className="border-t border-gesso-border bg-gesso-surface px-5 py-3 md:hidden sm:px-8"
         >
           <ul className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => (
@@ -86,10 +88,10 @@ export function SiteHeader() {
                   end={item.to === '/'}
                   onClick={() => setMenuOpenPath(null)}
                   className={({ isActive }) =>
-                    `block rounded-md px-3 py-2 text-sm ${
+                    `block rounded-md px-3 py-2.5 text-sm ${
                       isActive
-                        ? 'bg-teal-50 font-semibold text-teal-700'
-                        : 'text-stone-700 hover:bg-stone-100'
+                        ? 'border-l-2 border-ember bg-gesso font-semibold text-petrol'
+                        : 'text-petrol-muted hover:bg-gesso-muted hover:text-petrol'
                     }`
                   }
                 >

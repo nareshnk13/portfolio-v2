@@ -2,23 +2,57 @@ import { useState } from 'react'
 import { LabCard } from '../components/labs/LabCard'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { LAB_ENTRIES, SITE_PROFILE } from '../data/portfolioData'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { usePageMeta } from '../hooks/usePageMeta'
 import type { FocusCategory } from '../types/portfolio'
 
 type TopicFilter = 'All' | FocusCategory
 
+const LABS_TITLE = `Labs & Write-ups — ${SITE_PROFILE.name}`
+const LABS_DESCRIPTION =
+  'Technical experiments, networking notes, and software learning write-ups by K Naresh Kumar.'
+
+const LABS_STRUCTURED_DATA: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: LABS_TITLE,
+  description: LABS_DESCRIPTION,
+  author: {
+    '@type': 'Person',
+    name: SITE_PROFILE.name,
+  },
+  ...(LAB_ENTRIES.length > 0
+    ? {
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: LAB_ENTRIES.length,
+          itemListElement: LAB_ENTRIES.map((entry, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'TechArticle',
+              headline: entry.title,
+              description: entry.summary,
+              keywords: entry.tools,
+            },
+          })),
+        },
+      }
+    : {}),
+}
+
 const TOPIC_OPTIONS: TopicFilter[] = [
   'All',
   'Networking',
-  'Linux & Systems',
   'Software & Web',
+  'Machine Learning & Data',
 ]
 
 export function Labs() {
-  useDocumentTitle(
-    `Labs & Write-ups — ${SITE_PROFILE.name}`,
-    'Technical experiments, networking lab notes, Linux troubleshooting, and learning write-ups.',
-  )
+  usePageMeta({
+    title: LABS_TITLE,
+    description: LABS_DESCRIPTION,
+    structuredData: LABS_STRUCTURED_DATA,
+  })
 
   const [selectedTopic, setSelectedTopic] = useState<TopicFilter>('All')
 
@@ -33,31 +67,33 @@ export function Labs() {
         as="h1"
         eyebrow="Notes & Experiments"
         title="Labs & Write-ups"
-        description="A calm space for hands-on networking experiments, Linux configuration notes, and lessons learned while building software. Replace the sample entries below with your own notes."
+        description="A space for hands-on networking experiments, troubleshooting notes, and software write-ups."
       />
 
-      <div
-        className="flex flex-wrap gap-2"
-        role="group"
-        aria-label="Filter lab write-ups by topic"
-      >
-        {TOPIC_OPTIONS.map((topic) => {
-          const isSelected = selectedTopic === topic
-          return (
-            <button
-              key={topic}
-              type="button"
-              aria-pressed={isSelected}
-              onClick={() => setSelectedTopic(topic)}
-              className={`filter-pill rounded-md px-3.5 py-1.5 text-sm ${
-                isSelected ? 'filter-pill--active' : ''
-              }`}
-            >
-              {topic}
-            </button>
-          )
-        })}
-      </div>
+      {LAB_ENTRIES.length > 0 && (
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label="Filter lab write-ups by topic"
+        >
+          {TOPIC_OPTIONS.map((topic) => {
+            const isSelected = selectedTopic === topic
+            return (
+              <button
+                key={topic}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedTopic(topic)}
+                className={`filter-pill rounded-md px-3.5 py-1.5 text-sm ${
+                  isSelected ? 'filter-pill--active' : ''
+                }`}
+              >
+                {topic}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
       {filteredLabs.length > 0 ? (
         <div className="space-y-5">
@@ -67,7 +103,9 @@ export function Labs() {
         </div>
       ) : (
         <p className="portfolio-surface p-6 text-sm text-stone-600">
-          No write-ups listed under {selectedTopic} yet.
+          {LAB_ENTRIES.length === 0
+            ? 'No lab write-ups published yet.'
+            : `No write-ups listed under ${selectedTopic}.`}
         </p>
       )}
     </div>

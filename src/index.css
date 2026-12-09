@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+
+  /* 60% Gesso White — main canvas, surfaces, and borders */
+  --color-gesso: #eee9df;
+  --color-gesso-surface: #f7f4ee;
+  --color-gesso-muted: #e5dfd3;
+  --color-gesso-border: #d5cec0;
+  --color-gesso-border-strong: #bdb4a4;
+
+  /* 30% Petrol Lacquer — headings, navigation, typography, primary controls */
+  --color-petrol: #23525e;
+  --color-petrol-deep: #183a43;
+  --color-petrol-muted: #3d6873;
+
+  /* 10% Ember Flare — highlights, active states, focus rings, hover accents */
+  --color-ember: #ff5b1a;
+}

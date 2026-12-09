@@ -1,19 +1,42 @@
 export type FocusCategory =
   | 'Software & Web'
   | 'Networking'
-  | 'Linux & Systems'
+  | 'Machine Learning & Data'
 
 export interface NavItem {
   label: string
   to: string
 }
 
-export interface FocusArea {
+export interface SkillGroup {
   id: string
   title: string
-  category: FocusCategory
-  summary: string
-  topics: string[]
+  items: string[]
+}
+
+export interface ExperienceItem {
+  id: string
+  role: string
+  organization: string
+  period: string
+  highlights: string[]
+}
+
+export interface EducationItem {
+  id: string
+  degree: string
+  institution: string
+  period: string
+  score?: string
+  logo?: string
+  logoAlt?: string
+}
+
+export interface CertificationItem {
+  id: string
+  title: string
+  issuer: string
+  date: string
 }
 
 export interface ProjectLink {
@@ -29,7 +52,10 @@ export interface ProjectItem {
   description: string
   technologies: string[]
   links: ProjectLink[]
-  isPlaceholder?: boolean
+  image?: string
+  imageAlt?: string
+  githubUrl?: string
+  liveDemoUrl?: string
 }
 
 export interface LabEntry {
@@ -40,22 +66,20 @@ export interface LabEntry {
   summary: string
   keyTakeaways: string[]
   tools: string[]
-  isPlaceholder?: boolean
 }
 
 export interface ProfileLink {
-  label: string
-  handle: string
-  url: string
-  note?: string
+  platform: string
+  username: string
+  url?: string
 }
 
 export interface SiteProfile {
   name: string
   roleHeadline: string
-  locationPlaceholder: string
-  availability: string
+  location: string
   introSummary: string
   email: string
   profileLinks: ProfileLink[]
+  
 }

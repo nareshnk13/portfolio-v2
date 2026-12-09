@@ -1,16 +1,20 @@
+import aiAssistantCoverImg from '../assets/AI Assistant Adoption Predictor.jpg'
+import donBoscoLogo from '../assets/don.png'
+import mgrLogo from '../assets/mgr.png'
+import onlineBusPassCoverImg from '../assets/onlinebuspassmanagement.jpg'
+import petBreedFinderImg from '../assets/pet-breed-finder.jpg'
+import unomLogo from '../assets/unom.png'
+import vvvGrandHotelImg from '../assets/vvv-grand-hotel.jpg'
 import type {
-  FocusArea,
+  CertificationItem,
+  EducationItem,
+  ExperienceItem,
   LabEntry,
   NavItem,
   ProjectItem,
   SiteProfile,
+  SkillGroup,
 } from '../types/portfolio'
-
-/**
- * Editable portfolio content.
- * Replace every placeholder value below with your real details,
- * completed projects, lab notes, and verified links before publishing.
- */
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', to: '/' },
@@ -20,144 +24,247 @@ export const NAV_ITEMS: NavItem[] = [
 ]
 
 export const SITE_PROFILE: SiteProfile = {
-  name: '[Your Name]',
-  roleHeadline:
-    'Software Development, Web Applications, Networking & Linux',
-  locationPlaceholder: '[City, Country — Editable Placeholder]',
-  availability: '[Availability Status — e.g., Open to entry-level roles or internships]',
+  name: 'K Naresh Kumar',
+  roleHeadline: 'Software Development and Networking',
+  location: 'Chennai, Tamil Nadu',
   introSummary:
-    '[Placeholder bio: Write 2–3 clear sentences about your background, what you enjoy building with code and web technologies, and your hands-on interest in computer networking and Linux systems.]',
-  email: 'your.email@example.com',
+    'Computer Science graduate seeking opportunities in Software Development and Networking, eager to contribute to real-world projects, solve technical challenges, and develop reliable, efficient solutions while advancing professional expertise.',
+  email: 'nareshkumarnk013@gmail.com',
   profileLinks: [
     {
-      label: 'GitHub',
-      handle: 'github.com/your-username',
-      url: 'https://github.com/your-username',
-      note: 'Placeholder link — replace with your GitHub profile URL',
+      platform: 'LinkedIn',
+      username: 'nareshnk013',
     },
     {
-      label: 'LinkedIn',
-      handle: 'linkedin.com/in/your-profile',
-      url: 'https://www.linkedin.com/in/your-profile',
-      note: 'Placeholder link — replace with your LinkedIn profile URL',
+      platform: 'GitHub',
+      username: 'nareshnk13',
+    },
+    {
+      platform: 'Portfolio',
+      username: 'nareshkumarportfolio',
     },
   ],
+
 }
 
-export const FOCUS_AREAS: FocusArea[] = [
+export const WORK_EXPERIENCE: ExperienceItem[] = [
   {
-    id: 'software-web',
-    title: 'Software & Web Applications',
-    category: 'Software & Web',
-    summary:
-      'Building clean, accessible user interfaces and structured frontend applications with modern web standards.',
-    topics: ['React', 'TypeScript', 'HTML & CSS', 'Tailwind CSS', 'SCSS', 'REST APIs'],
+    id: 'unom-technical-associate',
+    role: 'Technical Associate',
+    organization: 'University of Madras',
+    period: 'May 2026 – Present',
+    highlights: [
+      'Developed and contributed to real-time web applications, implementing modern technologies to deliver efficient, scalable, and user-focused solutions.',
+      'Provided technical support and IT infrastructure assistance, troubleshooting system issues and ensuring smooth day-to-day technology operations at the University of Madras.',
+    ],
   },
   {
-    id: 'networking',
-    title: 'Computer Networking',
-    category: 'Networking',
-    summary:
-      'Understanding how data travels across networks, troubleshooting connectivity, and documenting network topologies.',
-    topics: ['TCP/IP', 'DNS & DHCP', 'Subnetting', 'Routing & Switching', 'Packet Analysis'],
+    id: 'unom-web-intern',
+    role: 'Web Development Intern (e-Governance)',
+    organization: 'University of Madras',
+    period: 'January – April 2026',
+    highlights: [
+      'Contributed to the University of Madras website upgrade, developing PHP and SQL Server backend modules, database integrations, and dynamic features for a live institutional platform.',
+      'Refactored backend code, enhanced application performance, and collaborated on feature development, testing, and production deployment.',
+    ],
   },
   {
-    id: 'linux-systems',
-    title: 'Linux & Systems',
-    category: 'Linux & Systems',
-    summary:
-      'Working comfortably in the terminal, managing permissions and services, and automating routine tasks.',
-    topics: ['Bash / Shell', 'Systemd & Logs', 'SSH', 'File Permissions', 'Git'],
+    id: 'lnt-soc-intern',
+    role: 'SOC Intern',
+    organization: 'Larsen & Toubro Technologies Pvt. Ltd.',
+    period: 'May – June 2025',
+    highlights: [
+      'Monitored SOC dashboards and security alerts, supporting faster threat classification.',
+      'Gained hands-on experience with endpoint security, vulnerability assessment, and incident response workflows.',
+      'Documented investigations and enhanced the internal knowledge base for team onboarding.',
+    ],
   },
 ]
 
-export const PROJECTS: ProjectItem[] = [
+export const SKILL_GROUPS: SkillGroup[] = [
   {
-    id: 'project-placeholder-1',
-    title: 'Sample Project: Web Application (Placeholder)',
-    category: 'Software & Web',
-    status: 'Placeholder',
-    description:
-      'Replace with a short description of a web app or software tool you built—what problem it solves and what your role was.',
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    links: [
-      {
-        label: 'Source Code (Placeholder)',
-        url: 'https://github.com/your-username/project-one',
-      },
-    ],
-    isPlaceholder: true,
+    id: 'languages',
+    title: 'Languages',
+    items: ['Python', 'PHP', 'JavaScript', 'HTML', 'CSS'],
   },
   {
-    id: 'project-placeholder-2',
-    title: 'Sample Project: Network Topology & Lab (Placeholder)',
-    category: 'Networking',
-    status: 'Placeholder',
+    id: 'libraries-frameworks',
+    title: 'Libraries & Frameworks',
+    items: [
+      'Scikit-learn',
+      'Pandas',
+      'NumPy',
+      'OpenCV',
+      'DeepFace',
+      'FER',
+      'Streamlit',
+      'Matplotlib',
+    ],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    items: ['MySQL', 'SQL'],
+  },
+  {
+    id: 'tools-platforms',
+    title: 'Tools & Platforms',
+    items: ['Git/GitHub', 'VS Code', 'Power BI'],
+  },
+]
+
+export const EDUCATION: EducationItem[] = [
+  {
+    id: 'msc-cs',
+    degree: 'M.Sc. Computer Science',
+    institution: 'University of Madras',
+    period: '2024–2026',
+    logo: unomLogo,
+    logoAlt: 'University of Madras logo',
+  },
+  {
+    id: 'bsc-cs',
+    degree: 'B.Sc. Computer Science',
+    institution: 'Dr. M.G.R. University',
+    period: '2021–2024',
+    score: 'CGPA: 7.5',
+    logo: mgrLogo,
+    logoAlt: 'Dr. M.G.R. University logo',
+  },
+  {
+    id: 'hsc',
+    degree: 'HSC (Class XII)',
+    institution: 'Don Bosco Matriculation Hr. Sec. School',
+    period: '2021',
+    score: '81%',
+    logo: donBoscoLogo,
+    logoAlt: 'Don Bosco Matriculation Hr. Sec. School logo',
+  },
+]
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: 'cert-nptel-cloud',
+    title: 'Cloud Computing',
+    issuer: 'NPTEL',
+    date: 'April 2024',
+  },
+  {
+    id: 'cert-udemy-networking',
+    title: 'Networking Fundamentals & IP Subnetting',
+    issuer: 'Udemy',
+    date: 'March 2025',
+  },
+  {
+    id: 'cert-cisco-endpoint',
+    title: 'Endpoint Security',
+    issuer: 'Cisco Networking Academy',
+    date: 'January 2026',
+  },
+]
+
+/**
+ * Two-project selection featured on the resume.
+ */
+export const RESUME_PROJECTS: ProjectItem[] = [
+  {
+    id: 'ai-assistant-adoption-predictor',
+    title: 'AI Assistant Adoption Predictor — Student Life Study',
+    category: 'Machine Learning & Data',
+    status: 'Resume Project',
     description:
-      'Replace with a networking project—for example, a segmented virtual network, VLAN setup, or DNS/DHCP lab configuration.',
-    technologies: ['TCP/IP', 'VLANs', 'Routing', 'Packet Capture'],
+      'Interactive AI Usage Analytics Dashboard built with Python and Streamlit for descriptive, diagnostic, predictive, and prescriptive analytics, using Machine Learning models, PCA, K-Means Clustering, and Chi-Square/T-Test statistical analysis via Scikit-Learn and SciPy.',
+    technologies: [
+      'Python',
+      'Streamlit',
+      'Scikit-Learn',
+      'SciPy',
+      'PCA',
+      'K-Means Clustering',
+    ],
+    image: aiAssistantCoverImg,
+    imageAlt: 'Student using an AI assistant in a library for the AI Assistant Adoption Predictor study',
     links: [],
-    isPlaceholder: true,
   },
   {
-    id: 'project-placeholder-3',
-    title: 'Sample Project: Linux Automation Script (Placeholder)',
-    category: 'Linux & Systems',
-    status: 'Placeholder',
+    id: 'online-bus-pass-management',
+    title: 'Online Bus Pass Management System',
+    category: 'Software & Web',
+    status: 'Resume Project',
     description:
-      'Replace with a Linux or CLI utility—such as a system health checker, log parser, or setup automation script.',
-    technologies: ['Linux', 'Bash', 'SSH', 'Git'],
-    links: [
-      {
-        label: 'Repository (Placeholder)',
-        url: 'https://github.com/your-username/project-three',
-      },
-    ],
-    isPlaceholder: true,
+      'Full-stack bus pass system built with Django and Flutter featuring JWT authentication, role-based access for passengers, conductors, and admins, and a mobile QR scanner enforcing a 2-scan limit for students and unlimited scans for public passengers.',
+    technologies: ['Django', 'Flutter', 'JWT', 'QR Codes'],
+    image: onlineBusPassCoverImg,
+    imageAlt: 'Mobile bus ticket and pass illustration for Online Bus Pass Management System',
+    links: [],
   },
 ]
 
-export const LAB_ENTRIES: LabEntry[] = [
+/**
+ * Additional portfolio projects kept separate from the resume's two-project selection.
+ */
+export const ADDITIONAL_PORTFOLIO_PROJECTS: ProjectItem[] = [
   {
-    id: 'lab-placeholder-1',
-    title: 'Lab Note: Tracing HTTP & DNS Requests (Placeholder)',
-    topic: 'Networking',
-    dateLabel: 'Placeholder Date',
-    summary:
-      'Document how you inspect DNS resolution, TCP handshakes, and HTTP headers in a controlled local lab environment.',
-    keyTakeaways: [
-      'Placeholder takeaway: What command or tool was used to observe traffic.',
-      'Placeholder takeaway: One common issue you learned how to diagnose.',
-    ],
-    tools: ['dig', 'curl', 'Wireshark / tcpdump'],
-    isPlaceholder: true,
+    id: 'university-network-bms',
+    title: 'University Network Management / BMS',
+    category: 'Networking',
+    status: 'Portfolio Project',
+    description:
+      'A web-based university building and network management system built with Node.js, Express, and MySQL, featuring building, floor, room, department, employee, and network-management functionality.',
+    technologies: ['Node.js', 'Express', 'MySQL'],
+    links: [],
   },
   {
-    id: 'lab-placeholder-2',
-    title: 'Lab Note: Linux Users, Permissions & SSH Hardening (Placeholder)',
-    topic: 'Linux & Systems',
-    dateLabel: 'Placeholder Date',
-    summary:
-      'Summarize practical steps taken in a virtual machine to manage least-privilege permissions and key-based SSH login.',
-    keyTakeaways: [
-      'Placeholder takeaway: How file ownership and chmod permissions protect configs.',
-      'Placeholder takeaway: Verifying service status and journal logs.',
-    ],
-    tools: ['Ubuntu / Debian VM', 'OpenSSH', 'systemd', 'ufw'],
-    isPlaceholder: true,
+    id: 'music-recommendation-system',
+    title: 'Music Recommendation System',
+    category: 'Machine Learning & Data',
+    status: 'Portfolio Project',
+    description:
+      'A music recommendation system using MFCC audio features and listening behavior, with Spotify integration.',
+    technologies: ['MFCC Audio Features', 'Spotify Integration'],
+    links: [],
   },
   {
-    id: 'lab-placeholder-3',
-    title: 'Write-up: Structuring Type-Safe Frontend Routes (Placeholder)',
-    topic: 'Software & Web',
-    dateLabel: 'Placeholder Date',
-    summary:
-      'Short engineering note on organizing React Router layouts, accessible navigation links, and TypeScript interfaces.',
-    keyTakeaways: [
-      'Placeholder takeaway: Why shared layouts prevent duplicated header/footer code.',
-      'Placeholder takeaway: Handling unknown URLs cleanly with a fallback route.',
+    id: 'vvv-grand-hotel',
+    title: 'VVV Grand Hotel',
+    category: 'Software & Web',
+    status: 'Portfolio Project',
+    description:
+      'Responsive hotel booking website showcasing rooms, galleries, nearby attractions, and contact information.',
+    technologies: ['HTML5', 'Tailwind CSS', 'JavaScript', 'Lucide Icons'],
+    image: vvvGrandHotelImg,
+    imageAlt: 'Boutique hotel room overlooking green hills for VVV Grand Hotel',
+    githubUrl: 'https://github.com/nareshnk13/vvv-grand-hotel-',
+    links: [],
+  },
+  {
+    id: 'pet-breed-finder',
+    title: 'Pet Breed Finder',
+    category: 'Machine Learning & Data',
+    status: 'Portfolio Project',
+    description:
+      'Streamlit web app using TensorFlow MobileNetV2 to classify dog photos across 120 breeds.',
+    technologies: [
+      'Python',
+      'Streamlit',
+      'TensorFlow',
+      'MobileNetV2',
+      'NumPy',
+      'Pandas',
     ],
-    tools: ['React Router', 'TypeScript', 'Semantic HTML'],
-    isPlaceholder: true,
+    image: petBreedFinderImg,
+    imageAlt: 'Four dog breeds featured in the Pet Breed Finder application',
+    githubUrl: 'https://github.com/nareshnk13/Pet-Breed-Finder',
+    links: [],
   },
 ]
+
+/**
+ * Full portfolio project list combining resume projects and additional portfolio projects.
+ */
+export const PORTFOLIO_PROJECTS: ProjectItem[] = [
+  ...RESUME_PROJECTS,
+  ...ADDITIONAL_PORTFOLIO_PROJECTS,
+]
+
+export const LAB_ENTRIES: LabEntry[] = []

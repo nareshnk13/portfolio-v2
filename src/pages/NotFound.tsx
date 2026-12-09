@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { SITE_PROFILE } from '../data/portfolioData'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { usePageMeta } from '../hooks/usePageMeta'
 
 export function NotFound() {
-  useDocumentTitle(
-    `Page Not Found — ${SITE_PROFILE.name}`,
-    'The requested page could not be found.',
-  )
+  usePageMeta({
+    title: `Page Not Found — ${SITE_PROFILE.name}`,
+    description: 'The requested portfolio page could not be found.',
+    robots: 'noindex, nofollow',
+  })
 
   return (
     <section

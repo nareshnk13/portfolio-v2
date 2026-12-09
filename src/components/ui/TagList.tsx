@@ -11,7 +11,7 @@ export function TagList({ items, label = 'Technologies' }: TagListProps) {
       {items.map((item) => (
         <li
           key={item}
-          className="font-mono-label rounded-md border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs text-stone-700"
+          className="font-mono-label rounded-md border border-gesso-border bg-gesso px-2.5 py-1 text-xs text-petrol"
         >
           {item}
         </li>

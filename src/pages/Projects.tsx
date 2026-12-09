@@ -1,31 +1,63 @@
 import { useState } from 'react'
 import { ProjectCard } from '../components/projects/ProjectCard'
+import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
-import { PROJECTS, SITE_PROFILE } from '../data/portfolioData'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { PORTFOLIO_PROJECTS, SITE_PROFILE } from '../data/portfolioData'
+import { usePageMeta } from '../hooks/usePageMeta'
 import type { FocusCategory } from '../types/portfolio'
 
 type FilterOption = 'All' | FocusCategory
+
+const PROJECTS_TITLE = `Projects — ${SITE_PROFILE.name}`
+const PROJECTS_DESCRIPTION =
+  'Software development, web, networking, and machine learning projects by K Naresh Kumar using Python, Django, Flutter, Node.js, MySQL, and Streamlit.'
+
+const PROJECTS_STRUCTURED_DATA: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: PROJECTS_TITLE,
+  description: PROJECTS_DESCRIPTION,
+  author: {
+    '@type': 'Person',
+    name: SITE_PROFILE.name,
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: PORTFOLIO_PROJECTS.length,
+    itemListElement: PORTFOLIO_PROJECTS.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': project.githubUrl ? 'SoftwareSourceCode' : 'CreativeWork',
+        name: project.title,
+        description: project.description,
+        keywords: project.technologies,
+        ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
+      },
+    })),
+  },
+}
 
 const FILTER_OPTIONS: FilterOption[] = [
   'All',
   'Software & Web',
   'Networking',
-  'Linux & Systems',
+  'Machine Learning & Data',
 ]
 
 export function Projects() {
-  useDocumentTitle(
-    `Projects — ${SITE_PROFILE.name}`,
-    'Selected software development, web application, networking, and Linux projects.',
-  )
+  usePageMeta({
+    title: PROJECTS_TITLE,
+    description: PROJECTS_DESCRIPTION,
+    structuredData: PROJECTS_STRUCTURED_DATA,
+  })
 
   const [selectedCategory, setSelectedCategory] = useState<FilterOption>('All')
 
   const filteredProjects =
     selectedCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === selectedCategory)
+      ? PORTFOLIO_PROJECTS
+      : PORTFOLIO_PROJECTS.filter((project) => project.category === selectedCategory)
 
   return (
     <div className="space-y-10">
@@ -33,7 +65,7 @@ export function Projects() {
         as="h1"
         eyebrow="Work"
         title="Projects"
-        description="A structured place for software builds, web applications, networking configurations, and Linux utilities. Currently populated with clearly marked editable placeholders."
+        description="Full list of software, web, networking, and data projects, including the two projects featured on my resume."
       />
 
       {/* Category filter buttons */}
@@ -63,13 +95,15 @@ export function Projects() {
       {/* Project cards grid */}
       {filteredProjects.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {filteredProjects.map((project, index) => (
+            <Reveal key={project.id} delayMs={index * 70} className="h-full">
+              <ProjectCard project={project} headingAs="h2" />
+            </Reveal>
           ))}
         </div>
       ) : (
         <p className="portfolio-surface p-6 text-sm text-stone-600">
-          No projects listed under {selectedCategory} yet.
+          No projects listed under {selectedCategory}.
         </p>
       )}
     </div>

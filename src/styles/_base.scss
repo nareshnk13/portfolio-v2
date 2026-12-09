@@ -1,6 +1,6 @@
 html {
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: var(--color-gesso);
+  color: var(--color-petrol-deep);
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -10,13 +10,13 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  background-color: var(--color-gesso);
+  color: var(--color-petrol-deep);
 }
 
-/* Visible, high-contrast keyboard focus outline for accessibility */
+/* Visible, high-contrast keyboard focus outline using Ember Flare accent */
 :where(a, button, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-ember);
   outline-offset: 2px;
   border-radius: 3px;
 }
@@ -28,8 +28,8 @@ body {
   top: 0.75rem;
   z-index: 50;
   padding: 0.5rem 0.875rem;
-  background-color: var(--color-accent);
-  color: #ffffff;
+  background-color: var(--color-petrol);
+  color: var(--color-gesso-surface);
   font-size: 0.875rem;
   font-weight: 600;
   border-radius: var(--radius-sm);

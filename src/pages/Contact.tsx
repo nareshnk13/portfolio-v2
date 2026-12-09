@@ -1,13 +1,35 @@
 import { useState } from 'react'
+import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { SITE_PROFILE } from '../data/portfolioData'
-import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { usePageMeta } from '../hooks/usePageMeta'
+
+const CONTACT_TITLE = `Contact — ${SITE_PROFILE.name}`
+const CONTACT_DESCRIPTION =
+  'Contact K Naresh Kumar by direct email or view LinkedIn and GitHub profiles for software development and networking opportunities.'
+
+const CONTACT_STRUCTURED_DATA: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: CONTACT_TITLE,
+  description: CONTACT_DESCRIPTION,
+  mainEntity: {
+    '@type': 'Person',
+    name: SITE_PROFILE.name,
+    email: `mailto:${SITE_PROFILE.email}`,
+    sameAs: [
+      'https://www.linkedin.com/in/nareshnk013/',
+      'https://github.com/nareshnk13',
+    ],
+  },
+}
 
 export function Contact() {
-  useDocumentTitle(
-    `Contact — ${SITE_PROFILE.name}`,
-    'Direct email and professional profile links.',
-  )
+  usePageMeta({
+    title: CONTACT_TITLE,
+    description: CONTACT_DESCRIPTION,
+    structuredData: CONTACT_STRUCTURED_DATA,
+  })
 
   const [copied, setCopied] = useState(false)
 
@@ -27,15 +49,16 @@ export function Contact() {
         as="h1"
         eyebrow="Get in Touch"
         title="Contact"
-        description="Reach out directly by email or connect through the professional profiles below. All details shown here are editable placeholders until you add your own."
+        description="Reach out directly by email or find me on the platforms listed below."
       />
 
       <div className="grid gap-6 md:grid-cols-2">
         {/* Email card */}
-        <section
-          aria-labelledby="email-heading"
-          className="portfolio-surface flex flex-col justify-between p-6"
-        >
+        <Reveal delayMs={0} className="h-full">
+          <section
+            aria-labelledby="email-heading"
+            className="portfolio-surface flex h-full flex-col justify-between p-6"
+          >
           <div className="space-y-3">
             <p className="font-mono-label text-xs font-medium uppercase tracking-wider text-teal-700">
               Direct Email
@@ -44,7 +67,7 @@ export function Contact() {
               {SITE_PROFILE.email}
             </h2>
             <p className="text-sm leading-relaxed text-stone-600">
-              Best for internships, entry-level software/networking roles, or project questions.
+              Best for software development, networking opportunities, or project inquiries.
             </p>
           </div>
 
@@ -67,12 +90,14 @@ export function Contact() {
             </span>
           </div>
         </section>
+        </Reveal>
 
         {/* Professional Profiles card */}
-        <section
-          aria-labelledby="profiles-heading"
-          className="portfolio-surface p-6"
-        >
+        <Reveal delayMs={80} className="h-full">
+          <section
+            aria-labelledby="profiles-heading"
+            className="portfolio-surface h-full p-6"
+          >
           <div className="space-y-3">
             <p className="font-mono-label text-xs font-medium uppercase tracking-wider text-teal-700">
               Profiles
@@ -81,41 +106,52 @@ export function Contact() {
               id="profiles-heading"
               className="text-lg font-semibold text-stone-900"
             >
-              Professional Links
+              Professional Profiles
             </h2>
           </div>
 
           <ul className="mt-5 divide-y divide-stone-100">
             {SITE_PROFILE.profileLinks.map((profile) => (
-              <li key={profile.label} className="py-3.5 first:pt-0 last:pb-0">
-                <a
-                  href={profile.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4"
-                >
-                  <div>
-                    <p className="text-sm font-semibold text-stone-900 group-hover:text-teal-700">
-                      {profile.label}
-                    </p>
-                    <p className="font-mono-label text-xs text-stone-500">
-                      {profile.handle}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="text-sm text-teal-700 transition-transform group-hover:translate-x-0.5"
+              <li key={profile.platform} className="py-3.5 first:pt-0 last:pb-0">
+                {profile.url ? (
+                  <a
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-4"
                   >
-                    &rarr;
-                  </span>
-                </a>
-                {profile.note && (
-                  <p className="mt-1 text-xs text-stone-500">{profile.note}</p>
+                    <div>
+                      <p className="text-sm font-semibold text-stone-900 group-hover:text-teal-700">
+                        {profile.username}
+                      </p>
+                      <p className="font-mono-label text-xs text-stone-500">
+                        {profile.platform}
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="text-sm text-teal-700 transition-transform group-hover:translate-x-0.5"
+                    >
+                      &rarr;
+                    </span>
+                  </a>
+                ) : (
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <p className="text-sm font-semibold text-stone-900">
+                        {profile.username}
+                      </p>
+                      <p className="font-mono-label text-xs text-stone-500">
+                        {profile.platform}
+                      </p>
+                    </div>
+                  </div>
                 )}
               </li>
             ))}
           </ul>
         </section>
+        </Reveal>
       </div>
     </div>
   )

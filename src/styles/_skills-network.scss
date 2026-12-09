@@ -1,0 +1,341 @@
+.skill-constellation {
+  position: relative;
+}
+
+.skill-constellation__web {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.skill-constellation__orbit {
+  fill: none;
+  stroke: rgba(238, 233, 223, 0.24);
+  stroke-width: 1.25;
+}
+
+.skill-constellation__line {
+  stroke: rgba(238, 233, 223, 0.28);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 7;
+}
+
+.skill-constellation__line--flow-soft {
+  animation: skill-line-flow 16s linear infinite;
+}
+
+.skill-constellation__line--flow {
+  stroke: rgba(255, 91, 26, 0.48);
+  stroke-width: 1.25;
+  stroke-dasharray: 5 9;
+  animation: skill-line-flow 12s linear infinite;
+}
+
+.skill-constellation__spark {
+  fill: rgba(238, 233, 223, 0.85);
+  animation: skill-spark-twinkle 3.8s ease-in-out var(--spark-delay, 0s)
+    infinite alternate;
+}
+
+.skill-constellation__spark--ember {
+  fill: var(--color-ember);
+}
+
+.skill-constellation__packet-halo--ember {
+  fill: rgba(255, 91, 26, 0.28);
+}
+
+.skill-constellation__packet-core--ember {
+  fill: var(--color-ember);
+}
+
+.skill-constellation__packet-halo--gesso {
+  fill: rgba(247, 244, 238, 0.26);
+}
+
+.skill-constellation__packet-core--gesso {
+  fill: var(--color-gesso-surface);
+}
+
+/* Compact circular translucent glass cluster spheres */
+.skill-sphere {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  padding: 0.9rem;
+  background: radial-gradient(
+    circle at 30% 22%,
+    rgba(238, 233, 223, 0.18) 0%,
+    rgba(35, 82, 94, 0.42) 58%,
+    rgba(24, 58, 67, 0.7) 100%
+  );
+  border: 1.5px solid rgba(238, 233, 223, 0.34);
+  box-shadow:
+    inset 0 2px 10px rgba(247, 244, 238, 0.22),
+    inset 0 -8px 18px rgba(15, 39, 46, 0.32),
+    0 12px 26px rgba(12, 33, 39, 0.24);
+  backdrop-filter: blur(6px);
+  animation: skill-sphere-breathe 10s ease-in-out var(--sphere-delay, 0s) infinite
+    alternate;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+
+  &:hover {
+    border-color: rgba(255, 91, 26, 0.6);
+    box-shadow:
+      inset 0 2px 12px rgba(247, 244, 238, 0.28),
+      0 0 0 4px rgba(255, 91, 26, 0.1),
+      0 14px 30px rgba(12, 33, 39, 0.3);
+  }
+}
+
+.skill-sphere--languages {
+  width: 14.75rem;
+  height: 14.75rem;
+
+  @media (min-width: 640px) {
+    width: 15.75rem;
+    height: 15.75rem;
+  }
+}
+
+.skill-sphere--libraries {
+  width: 17.5rem;
+  height: 17.5rem;
+
+  @media (min-width: 640px) {
+    width: 19rem;
+    height: 19rem;
+  }
+}
+
+.skill-sphere--databases {
+  width: 12.25rem;
+  height: 12.25rem;
+
+  @media (min-width: 640px) {
+    width: 13.25rem;
+    height: 13.25rem;
+  }
+}
+
+.skill-sphere--tools {
+  width: 14rem;
+  height: 14rem;
+
+  @media (min-width: 640px) {
+    width: 15rem;
+    height: 15rem;
+  }
+}
+
+.skill-sphere__corner-spark {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+/* Circular floating skill orbs in varied light pastel glass tones */
+.skill-orb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+  color: var(--color-petrol-deep);
+  font-weight: 600;
+  will-change: transform;
+  animation: skill-orb-float var(--float-duration, 6.5s) ease-in-out
+    var(--float-delay, 0s) infinite alternate;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-ember);
+    box-shadow:
+      inset 0 2px 6px rgba(255, 255, 255, 0.7),
+      0 0 0 3px rgba(255, 91, 26, 0.28);
+  }
+}
+
+.skill-orb--cream {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #ffffff 0%,
+    #f5f0e6 58%,
+    #e6ddd0 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.75),
+    0 5px 12px rgba(12, 33, 39, 0.22);
+}
+
+.skill-orb--mint {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #f5fcfa 0%,
+    #d7efe9 58%,
+    #bde2d9 100%
+  );
+  border: 1.5px solid rgba(220, 245, 239, 0.9);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.7),
+    0 5px 12px rgba(12, 33, 39, 0.22);
+}
+
+.skill-orb--peach {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fff9f5 0%,
+    #ffe5d6 58%,
+    #f8ccb4 100%
+  );
+  border: 1.5px solid rgba(255, 224, 206, 0.92);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.72),
+    0 5px 12px rgba(12, 33, 39, 0.22);
+}
+
+.skill-orb--sky {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #f5fafe 0%,
+    #dceef7 58%,
+    #c1dfee 100%
+  );
+  border: 1.5px solid rgba(220, 239, 249, 0.92);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.72),
+    0 5px 12px rgba(12, 33, 39, 0.22);
+}
+
+.skill-orb--sand {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #fefbf2 0%,
+    #f4ebd0 58%,
+    #e6d7ae 100%
+  );
+  border: 1.5px solid rgba(247, 238, 212, 0.92);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.72),
+    0 5px 12px rgba(12, 33, 39, 0.22);
+}
+
+.skill-orb--lg {
+  width: 4.55rem;
+  height: 4.55rem;
+  font-size: 0.72rem;
+
+  @media (min-width: 640px) {
+    width: 4.95rem;
+    height: 4.95rem;
+    font-size: 0.78rem;
+  }
+}
+
+.skill-orb--md {
+  width: 4.1rem;
+  height: 4.1rem;
+  font-size: 0.66rem;
+
+  @media (min-width: 640px) {
+    width: 4.4rem;
+    height: 4.4rem;
+    font-size: 0.7rem;
+  }
+}
+
+.skill-orb--sm {
+  width: 3.3rem;
+  height: 3.3rem;
+  font-size: 0.625rem;
+
+  @media (min-width: 640px) {
+    width: 3.6rem;
+    height: 3.6rem;
+    font-size: 0.675rem;
+  }
+}
+
+.skill-orb--micro {
+  width: 1.35rem;
+  height: 1.35rem;
+  opacity: 0.78;
+}
+
+.skill-orb--micro-lg {
+  width: 1.85rem;
+  height: 1.85rem;
+  opacity: 0.82;
+}
+
+@keyframes skill-sphere-breathe {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes skill-orb-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(
+        calc(var(--float-x, 3px) * 0.6),
+        calc(var(--float-y, -4px) * 0.5),
+        0
+      )
+      scale(1.02);
+  }
+  100% {
+    transform: translate3d(var(--float-x, 3px), var(--float-y, -4px), 0) scale(1);
+  }
+}
+
+@keyframes skill-line-flow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -140;
+  }
+}
+
+@keyframes skill-spark-twinkle {
+  0% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-sphere,
+  .skill-orb,
+  .skill-constellation__line--flow,
+  .skill-constellation__line--flow-soft,
+  .skill-constellation__spark {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .skill-constellation__packet {
+    display: none;
+  }
+}

@@ -1,3 +1,5 @@
+import { SparkIcon } from './SocialIcons'
+
 interface SectionHeadingProps {
   id?: string
   eyebrow?: string
@@ -16,24 +18,25 @@ export function SectionHeading({
   const HeadingTag = as
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2.5">
       {eyebrow && (
-        <p className="font-mono-label text-xs font-medium uppercase tracking-wider text-teal-700">
-          {eyebrow}
+        <p className="font-mono-label flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-petrol-muted">
+          <SparkIcon className="h-3.5 w-3.5 text-ember" />
+          <span>{eyebrow}</span>
         </p>
       )}
       <HeadingTag
         id={id}
         className={
           as === 'h1'
-            ? 'text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl'
-            : 'text-2xl font-semibold tracking-tight text-stone-900'
+            ? 'font-display text-3xl font-bold tracking-tight text-petrol sm:text-5xl'
+            : 'font-display text-2xl font-bold tracking-tight text-petrol sm:text-3xl'
         }
       >
         {title}
       </HeadingTag>
       {description && (
-        <p className="max-w-2xl text-base leading-relaxed text-stone-600">
+        <p className="max-w-2xl text-base leading-relaxed text-petrol-deep">
           {description}
         </p>
       )}
