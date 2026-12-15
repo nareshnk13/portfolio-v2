@@ -2,8 +2,11 @@ import { useState } from 'react'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { SITE_PROFILE } from '../data/portfolioData'
+import { buildCanonicalUrl, PERSON_ID, WEBSITE_ID } from '../data/seo'
 import { usePageMeta } from '../hooks/usePageMeta'
 
+const HOME_URL = buildCanonicalUrl('/')
+const CONTACT_URL = buildCanonicalUrl('/contact')
 const CONTACT_TITLE = `Contact — ${SITE_PROFILE.name}`
 const CONTACT_DESCRIPTION =
   'Contact K Naresh Kumar by direct email or view LinkedIn and GitHub profiles for software development and networking opportunities.'
@@ -11,11 +14,16 @@ const CONTACT_DESCRIPTION =
 const CONTACT_STRUCTURED_DATA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
+  '@id': `${CONTACT_URL}#webpage`,
+  url: CONTACT_URL,
   name: CONTACT_TITLE,
   description: CONTACT_DESCRIPTION,
+  isPartOf: { '@id': WEBSITE_ID },
   mainEntity: {
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: SITE_PROFILE.name,
+    url: HOME_URL,
     email: `mailto:${SITE_PROFILE.email}`,
     sameAs: [
       'https://www.linkedin.com/in/nareshnk013/',
@@ -28,6 +36,7 @@ export function Contact() {
   usePageMeta({
     title: CONTACT_TITLE,
     description: CONTACT_DESCRIPTION,
+    canonicalPath: '/contact',
     structuredData: CONTACT_STRUCTURED_DATA,
   })
 

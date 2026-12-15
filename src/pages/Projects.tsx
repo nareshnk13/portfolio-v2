@@ -3,11 +3,14 @@ import { ProjectCard } from '../components/projects/ProjectCard'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { PORTFOLIO_PROJECTS, SITE_PROFILE } from '../data/portfolioData'
+import { buildCanonicalUrl, PERSON_ID, WEBSITE_ID } from '../data/seo'
 import { usePageMeta } from '../hooks/usePageMeta'
 import type { FocusCategory } from '../types/portfolio'
 
 type FilterOption = 'All' | FocusCategory
 
+const HOME_URL = buildCanonicalUrl('/')
+const PROJECTS_URL = buildCanonicalUrl('/projects')
 const PROJECTS_TITLE = `Projects — ${SITE_PROFILE.name}`
 const PROJECTS_DESCRIPTION =
   'Software development, web, networking, and machine learning projects by K Naresh Kumar using Python, Django, Flutter, Node.js, MySQL, and Streamlit.'
@@ -15,11 +18,16 @@ const PROJECTS_DESCRIPTION =
 const PROJECTS_STRUCTURED_DATA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
+  '@id': `${PROJECTS_URL}#webpage`,
+  url: PROJECTS_URL,
   name: PROJECTS_TITLE,
   description: PROJECTS_DESCRIPTION,
+  isPartOf: { '@id': WEBSITE_ID },
   author: {
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: SITE_PROFILE.name,
+    url: HOME_URL,
   },
   mainEntity: {
     '@type': 'ItemList',
@@ -49,6 +57,7 @@ export function Projects() {
   usePageMeta({
     title: PROJECTS_TITLE,
     description: PROJECTS_DESCRIPTION,
+    canonicalPath: '/projects',
     structuredData: PROJECTS_STRUCTURED_DATA,
   })
 

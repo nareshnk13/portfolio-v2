@@ -22,58 +22,92 @@ import {
   SKILL_GROUPS,
   WORK_EXPERIENCE,
 } from '../data/portfolioData'
+import {
+  buildCanonicalUrl,
+  OG_IMAGE_URL,
+  PERSON_ID,
+  SITE_NAME,
+  WEBSITE_ID,
+} from '../data/seo'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { useSubtleParallax } from '../hooks/useSubtleParallax'
 
+const HOME_URL = buildCanonicalUrl('/')
 const HOME_TITLE = `${SITE_PROFILE.name} — Software Development and Networking Portfolio`
 const HOME_DESCRIPTION =
   'Portfolio of K Naresh Kumar, Computer Science graduate in Chennai focused on Software Development and Networking, featuring experience, skills, and projects.'
 
 const HOME_STRUCTURED_DATA: Record<string, unknown> = {
   '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  name: HOME_TITLE,
-  description: HOME_DESCRIPTION,
-  mainEntity: {
-    '@type': 'Person',
-    name: SITE_PROFILE.name,
-    jobTitle: 'Technical Associate',
-    description: SITE_PROFILE.introSummary,
-    email: `mailto:${SITE_PROFILE.email}`,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Chennai',
-      addressRegion: 'Tamil Nadu',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: HOME_URL,
+      name: SITE_NAME,
+      inLanguage: 'en',
+      publisher: { '@id': PERSON_ID },
     },
-    worksFor: {
-      '@type': 'Organization',
-      name: 'University of Madras',
-    },
-    alumniOf: EDUCATION.map((edu) => ({
-      '@type': 'EducationalOrganization',
-      name: edu.institution,
-    })),
-    hasCredential: CERTIFICATIONS.map((cert) => ({
-      '@type': 'EducationalOccupationalCredential',
-      name: cert.title,
-      credentialCategory: 'Certificate',
-      recognizedBy: {
-        '@type': 'Organization',
-        name: cert.issuer,
+    {
+      '@type': 'ProfilePage',
+      '@id': `${HOME_URL}#webpage`,
+      url: HOME_URL,
+      name: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': PERSON_ID },
+      mainEntity: { '@id': PERSON_ID },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: OG_IMAGE_URL,
+        width: 1200,
+        height: 630,
       },
-    })),
-    knowsAbout: SKILL_GROUPS.flatMap((group) => group.items),
-    sameAs: [
-      'https://www.linkedin.com/in/nareshnk013/',
-      'https://github.com/nareshnk13',
-    ],
-  },
+    },
+    {
+      '@type': 'Person',
+      '@id': PERSON_ID,
+      name: SITE_PROFILE.name,
+      url: HOME_URL,
+      jobTitle: 'Technical Associate',
+      description: SITE_PROFILE.introSummary,
+      email: `mailto:${SITE_PROFILE.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Chennai',
+        addressRegion: 'Tamil Nadu',
+      },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'University of Madras',
+      },
+      alumniOf: EDUCATION.map((edu) => ({
+        '@type': 'EducationalOrganization',
+        name: edu.institution,
+      })),
+      hasCredential: CERTIFICATIONS.map((cert) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: cert.title,
+        credentialCategory: 'Certificate',
+        recognizedBy: {
+          '@type': 'Organization',
+          name: cert.issuer,
+        },
+      })),
+      knowsAbout: SKILL_GROUPS.flatMap((group) => group.items),
+      sameAs: [
+        'https://www.linkedin.com/in/nareshnk013/',
+        'https://github.com/nareshnk13',
+      ],
+    },
+  ],
 }
 
 export function Home() {
   usePageMeta({
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    canonicalPath: '/',
     ogType: 'profile',
     structuredData: HOME_STRUCTURED_DATA,
   })

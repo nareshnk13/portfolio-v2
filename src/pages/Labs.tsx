@@ -2,11 +2,14 @@ import { useState } from 'react'
 import { LabCard } from '../components/labs/LabCard'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { LAB_ENTRIES, SITE_PROFILE } from '../data/portfolioData'
+import { buildCanonicalUrl, PERSON_ID, WEBSITE_ID } from '../data/seo'
 import { usePageMeta } from '../hooks/usePageMeta'
 import type { FocusCategory } from '../types/portfolio'
 
 type TopicFilter = 'All' | FocusCategory
 
+const HOME_URL = buildCanonicalUrl('/')
+const LABS_URL = buildCanonicalUrl('/labs')
 const LABS_TITLE = `Labs & Write-ups — ${SITE_PROFILE.name}`
 const LABS_DESCRIPTION =
   'Technical experiments, networking notes, and software learning write-ups by K Naresh Kumar.'
@@ -14,11 +17,16 @@ const LABS_DESCRIPTION =
 const LABS_STRUCTURED_DATA: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
+  '@id': `${LABS_URL}#webpage`,
+  url: LABS_URL,
   name: LABS_TITLE,
   description: LABS_DESCRIPTION,
+  isPartOf: { '@id': WEBSITE_ID },
   author: {
     '@type': 'Person',
+    '@id': PERSON_ID,
     name: SITE_PROFILE.name,
+    url: HOME_URL,
   },
   ...(LAB_ENTRIES.length > 0
     ? {
@@ -51,6 +59,7 @@ export function Labs() {
   usePageMeta({
     title: LABS_TITLE,
     description: LABS_DESCRIPTION,
+    canonicalPath: '/labs',
     structuredData: LABS_STRUCTURED_DATA,
   })
 
