@@ -3,7 +3,12 @@ import { ProjectCard } from '../components/projects/ProjectCard'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { PORTFOLIO_PROJECTS, SITE_PROFILE } from '../data/portfolioData'
-import { buildCanonicalUrl, PERSON_ID, WEBSITE_ID } from '../data/seo'
+import {
+  buildCanonicalUrl,
+  PERSON_ID,
+  SITE_NAME,
+  WEBSITE_ID,
+} from '../data/seo'
 import { usePageMeta } from '../hooks/usePageMeta'
 import type { FocusCategory } from '../types/portfolio'
 
@@ -22,7 +27,12 @@ const PROJECTS_STRUCTURED_DATA: Record<string, unknown> = {
   url: PROJECTS_URL,
   name: PROJECTS_TITLE,
   description: PROJECTS_DESCRIPTION,
-  isPartOf: { '@id': WEBSITE_ID },
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: HOME_URL,
+    name: SITE_NAME,
+  },
   author: {
     '@type': 'Person',
     '@id': PERSON_ID,
@@ -39,6 +49,7 @@ const PROJECTS_STRUCTURED_DATA: Record<string, unknown> = {
         '@type': project.githubUrl ? 'SoftwareSourceCode' : 'CreativeWork',
         name: project.title,
         description: project.description,
+        author: { '@id': PERSON_ID },
         keywords: project.technologies,
         ...(project.githubUrl ? { codeRepository: project.githubUrl } : {}),
       },

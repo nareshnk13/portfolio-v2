@@ -24,17 +24,22 @@ function upsertMetaTag(
   attributeValue: string,
   content: string,
 ) {
-  let element = document.querySelector<HTMLMetaElement>(
-    `meta[${attributeName}="${attributeValue}"]`,
+  const existingTags = Array.from(
+    document.querySelectorAll<HTMLMetaElement>(
+      `meta[${attributeName}="${attributeValue}"]`,
+    ),
   )
 
-  if (!element) {
-    element = document.createElement('meta')
-    element.setAttribute(attributeName, attributeValue)
-    document.head.appendChild(element)
+  const primaryTag = existingTags[0] ?? document.createElement('meta')
+  primaryTag.setAttribute(attributeName, attributeValue)
+  primaryTag.setAttribute('content', content)
+
+  if (!primaryTag.parentNode) {
+    document.head.appendChild(primaryTag)
   }
 
-  element.setAttribute('content', content)
+  // Remove any accidental duplicate meta tags with the same key
+  existingTags.slice(1).forEach((duplicate) => duplicate.remove())
 }
 
 function removeMetaTag(
